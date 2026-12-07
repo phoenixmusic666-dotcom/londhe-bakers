@@ -45,7 +45,7 @@ export async function ProductGrid() {
 
       <div className="mt-12 border-t border-border/70 pt-7">
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Also at the bakery: cream rolls, pure ghee sweet biscuits and classic khari.
+          Also at the bakery: Cream Rolls, Pure Ghee Sweet Biscuits, and Khari.
         </p>
       </div>
     </section>
