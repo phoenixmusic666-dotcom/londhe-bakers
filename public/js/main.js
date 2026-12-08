@@ -65,24 +65,116 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ── Product filter tabs ──
-  const tabs  = document.querySelectorAll('.filter-tab');
-  const cards = document.querySelectorAll('.product-card');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const cat = tab.dataset.cat;
-      cards.forEach(card => {
-        if (cat === 'all' || card.dataset.cat === cat) {
-          card.style.display = '';
-          card.style.animation = 'fadeUp 0.4s ease both';
-        } else {
-          card.style.display = 'none';
-        }
+  // ── Homepage splash screen ──
+  const splash = document.getElementById('homeSplash');
+  if (splash) {
+    if (sessionStorage.getItem('londheSplashShown')) {
+      splash.remove();
+    } else {
+      sessionStorage.setItem('londheSplashShown', 'true');
+      splash.addEventListener('animationend', () => splash.remove(), { once: true });
+    }
+  }
+
+  // ── Homepage product carousel ──
+  const carousel = document.getElementById('productCarousel');
+  if (carousel) {
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+    const realSlideCount = slides.length - 1;
+    const lastClone = slides[realSlideCount - 1].cloneNode(true);
+    lastClone.setAttribute('aria-hidden', 'true');
+    lastClone.querySelector('img').alt = '';
+    track.insertBefore(lastClone, slides[0]);
+    let activeSlide = 0;
+    let autoSlide;
+    let touchStartX = 0;
+    let resetAfterLoop = false;
+
+    function updateCarousel(withTransition = true) {
+      track.style.transition = withTransition ? '' : 'none';
+      const physicalSlide = activeSlide < 0 ? 0 : activeSlide >= realSlideCount ? realSlideCount + 1 : activeSlide + 1;
+      track.style.transform = `translateX(-${physicalSlide * 100}%)`;
+      dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+        dot.setAttribute('aria-current', String(index === activeSlide));
       });
+    }
+
+    function moveCarousel(direction) {
+      if (resetAfterLoop) return;
+      activeSlide += direction;
+      updateCarousel();
+      if (activeSlide === realSlideCount) {
+        resetAfterLoop = true;
+        window.setTimeout(() => {
+          activeSlide = 0;
+          updateCarousel(false);
+          requestAnimationFrame(() => {
+            track.style.transition = '';
+            resetAfterLoop = false;
+          });
+        }, 720);
+      } else if (activeSlide < 0) {
+        resetAfterLoop = true;
+        window.setTimeout(() => {
+          activeSlide = realSlideCount - 1;
+          updateCarousel(false);
+          requestAnimationFrame(() => {
+            track.style.transition = '';
+            resetAfterLoop = false;
+          });
+        }, 720);
+      }
+    }
+
+    function startAutoSlide() {
+      window.clearInterval(autoSlide);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      autoSlide = window.setInterval(() => moveCarousel(1), 3000);
+    }
+
+    for (let index = 0; index < realSlideCount; index += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Show product photo ${index + 1}`);
+      dot.setAttribute('aria-current', String(index === 0));
+      dot.addEventListener('click', () => {
+        if (resetAfterLoop) return;
+        activeSlide = index;
+        updateCarousel();
+        startAutoSlide();
+      });
+      dotsContainer.appendChild(dot);
+    }
+    updateCarousel(false);
+
+    carousel.addEventListener('mouseenter', () => window.clearInterval(autoSlide));
+    carousel.addEventListener('mouseleave', startAutoSlide);
+    carousel.addEventListener('focusin', () => window.clearInterval(autoSlide));
+    carousel.addEventListener('focusout', event => {
+      if (!carousel.contains(event.relatedTarget)) startAutoSlide();
     });
-  });
+    carousel.querySelector('.carousel-prev').addEventListener('click', () => { moveCarousel(-1); startAutoSlide(); });
+    carousel.querySelector('.carousel-next').addEventListener('click', () => { moveCarousel(1); startAutoSlide(); });
+    carousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveCarousel(event.key === 'ArrowRight' ? 1 : -1);
+        startAutoSlide();
+      }
+    });
+    carousel.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', event => {
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) > 40) {
+        moveCarousel(distance < 0 ? 1 : -1);
+        startAutoSlide();
+      }
+    }, { passive: true });
+    startAutoSlide();
+  }
 
   // ── Franchise interest form → WhatsApp ──
   const franchiseForm = document.getElementById('franchiseForm');
