@@ -7,4 +7,4 @@ image: /products/chocolate-toast.jpg
 imageAlt: Londhe Bakers pack of square toast with a chocolate swirl in each slice
 sortOrder: 3
 ---
-A golden toast with a chocolate swirl in every slice.
+Golden toast with a delicate chocolate swirl in every slice.

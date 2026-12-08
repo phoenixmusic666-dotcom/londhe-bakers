@@ -7,4 +7,4 @@ image: /products/barki-butter.jpg
 imageAlt: Londhe Bakers pack of small flaky barki butter pieces
 sortOrder: 7
 ---
-Sweet, delicate khari baked until crisp and golden.
+Sweet, delicate khari with a crisp, golden finish.

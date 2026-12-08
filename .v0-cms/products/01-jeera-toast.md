@@ -7,4 +7,4 @@ image: /products/jeera-toast.jpg
 imageAlt: Londhe Bakers pack of golden jeera toast slices speckled with cumin seeds
 sortOrder: 1
 ---
-Golden toast with fragrant cumin, baked with pure ghee for chai time.
+Golden, crisp toast with fragrant cumin and a pure-ghee finish for chai time.
