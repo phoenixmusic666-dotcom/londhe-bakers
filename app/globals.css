@@ -95,8 +95,8 @@
 
 @keyframes logo-intro {
   from {
-    opacity: 0.82;
-    transform: translateY(4px);
+    opacity: 0;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -110,7 +110,7 @@
 }
 
 .logo-intro {
-  animation: logo-intro 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: logo-intro 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

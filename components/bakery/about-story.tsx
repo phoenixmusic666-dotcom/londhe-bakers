@@ -19,7 +19,7 @@ export function AboutStory() {
             The taste of home, <em className="font-normal text-gold">baked in Parner</em>
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            On Nagar Road in Parner, near Hotel Woodland, our ovens start warming early. At Londhe Bakers we keep things simple: pure desi ghee, good flour and recipes we trust, baked until every biscuit turns perfectly golden.
+            At our bakery on Nagar Road in Supa, near Hotel Woodland, our ovens start warming early. At Londhe Bakers we keep things simple: pure desi ghee, good flour and recipes we trust, baked until every biscuit turns perfectly golden.
           </p>
           <p className="leading-relaxed text-muted-foreground">
             Ghee gives our bakes their rich, nutty aroma and soft, crumbly bite. We&apos;re a family bakery at heart, and every batch is made the way we&apos;d want it for our own table—from an evening chai packet to a family celebration.

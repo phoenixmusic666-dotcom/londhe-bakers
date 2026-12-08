@@ -14,7 +14,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Londhe Bakers | Pure Ghee Bakery in Supa, Parner',
   description:
-    'Freshly baked pure-ghee toast, khari and cookies from Londhe Bakers, Ahilyanagar, Nagar Road (Near Hotel Woodland), Supa, Parner, Maharashtra.',
+    'Freshly baked pure-ghee toast, khari and cookies from Londhe Bakers, Ahmednagar, Nagar Road (Near Hotel Woodland), Supa, Parner, Maharashtra.',
   applicationName: 'Londhe Bakers',
 }
 

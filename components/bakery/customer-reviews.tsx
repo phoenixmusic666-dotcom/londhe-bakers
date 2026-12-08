@@ -10,7 +10,7 @@ export function CustomerReviews() {
           We&apos;d love to hear what you think. Your review helps families in Parner find their next chai-time favorite.
         </p>
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Londhe+Bakers+Nagar+Road+Parner"
+          href="https://www.google.com/maps/search/?api=1&query=Londhe+Bakers+Ahmednagar+Nagar+Road+Near+Hotel+Woodland+Supa+Parner+Maharashtra"
           target="_blank"
           rel="noreferrer"
           className="rounded-full bg-bhagwa px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-background hover:text-foreground"
