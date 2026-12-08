@@ -65,14 +65,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ── Homepage splash screen ──
+  // ── Homepage brand introduction ──
   const splash = document.getElementById('homeSplash');
   if (splash) {
-    if (sessionStorage.getItem('londheSplashShown')) {
+    const skipIntro = document.getElementById('skipIntro');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let introAlreadyShown = false;
+    try {
+      introAlreadyShown = sessionStorage.getItem('londheSplashShown') === 'true';
+    } catch {}
+
+    if (introAlreadyShown || prefersReducedMotion) {
       splash.remove();
     } else {
-      sessionStorage.setItem('londheSplashShown', 'true');
-      splash.addEventListener('animationend', () => splash.remove(), { once: true });
+      try {
+        sessionStorage.setItem('londheSplashShown', 'true');
+      } catch {}
+      const closeSplash = () => splash.remove();
+      splash.addEventListener('animationend', event => {
+        if (event.target === splash && event.animationName === 'splash-out') closeSplash();
+      });
+      skipIntro?.addEventListener('click', closeSplash, { once: true });
+      window.setTimeout(closeSplash, 3300);
     }
   }
 

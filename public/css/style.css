@@ -192,8 +192,23 @@ p { font-size: 1rem; color: var(--text-lt); }
 
 .nav-logo {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
   line-height: 1;
+  flex-shrink: 0;
+}
+
+.nav-logo-mark {
+  width: auto;
+  height: 58px;
+  max-width: 126px;
+  object-fit: contain;
+}
+
+.nav-logo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .nav-logo-main {
@@ -272,6 +287,7 @@ p { font-size: 1rem; color: var(--text-lt); }
   align-items: center;
   overflow: hidden;
 }
+.home-page .hero { padding-top: 88px; }
 
 .hero-bg {
   position: absolute;
@@ -1191,28 +1207,116 @@ button.hamburger { background: none; border: none; padding: 0; }
   z-index: 2000;
   display: grid;
   place-items: center;
-  background: var(--cream);
-  color: var(--dark);
-  animation: splash-out 3.7s ease-in-out forwards;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  color: var(--cream);
+  background: linear-gradient(145deg, #1E0D0D 0%, #2A1212 54%, #1E0D0D 100%);
+  animation: splash-out 3.2s cubic-bezier(0.72, 0, 0.28, 1) forwards;
 }
-.home-splash-wordmark {
-  font: 700 clamp(2.2rem, 8vw, 4rem)/1.1 var(--font-serif);
-  letter-spacing: 0.025em;
+.home-splash::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(229, 185, 76, 0.2), transparent 43%),
+    repeating-conic-gradient(from -18deg at 50% 44%, rgba(229, 185, 76, 0.035) 0deg 1deg, transparent 1deg 12deg);
   opacity: 0;
-  animation: splash-wordmark 3.7s ease-in-out forwards;
+  animation: splash-ambience 3.2s ease-out forwards;
 }
-@keyframes splash-wordmark {
-  0% { opacity: 0; transform: translateY(18px); }
-  20%, 78% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-8px); }
+.splash-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.1rem, 4vh, 2rem);
+  padding: 2rem;
+  text-align: center;
 }
-@keyframes splash-out { 0%, 75% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+.splash-logo-wrap {
+  position: relative;
+  width: min(70vw, 440px);
+  aspect-ratio: 13 / 6;
+  opacity: 0;
+  filter: drop-shadow(0 0 0 rgba(229, 185, 76, 0));
+  animation: splash-logo-reveal 2.65s cubic-bezier(0.2, 0.75, 0.25, 1) 0.18s forwards;
+}
+.splash-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.splash-logo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 248, 240, 0.82) 50%, transparent 60%);
+  mix-blend-mode: screen;
+  mask: url('../images/londhe-bakers-logo.png') center / contain no-repeat;
+  -webkit-mask: url('../images/londhe-bakers-logo.png') center / contain no-repeat;
+  transform: translateX(-125%);
+  animation: logo-light-sweep 0.8s ease-in-out 1.05s forwards;
+}
+.splash-tagline {
+  color: var(--cream);
+  font: 600 clamp(1.1rem, 3vw, 1.55rem)/1.5 var(--font-serif);
+  letter-spacing: 0.035em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splash-tagline-reveal 0.8s ease-out 0.9s forwards;
+}
+.splash-tagline span { color: var(--gold); }
+.splash-dust {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(240, 203, 106, 0.75);
+  box-shadow: -180px -90px 0 rgba(240, 203, 106, 0.45), 150px -68px 0 rgba(240, 203, 106, 0.4), -128px 82px 0 rgba(240, 203, 106, 0.3), 205px 72px 0 rgba(240, 203, 106, 0.35), 42px -130px 0 rgba(240, 203, 106, 0.3), -42px 140px 0 rgba(240, 203, 106, 0.25);
+  animation: dust-drift 3.2s ease-in-out infinite alternate;
+}
+.splash-skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(229, 185, 76, 0.5);
+  border-radius: 999px;
+  background: rgba(30, 13, 13, 0.72);
+  color: var(--cream);
+  font: 700 0.8rem/1.2 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background var(--transition), border-color var(--transition);
+}
+.splash-skip:hover { background: var(--surface); border-color: var(--gold); }
+@keyframes splash-logo-reveal {
+  0% { opacity: 0; transform: scale(0.88); filter: drop-shadow(0 0 0 rgba(229, 185, 76, 0)); }
+  42% { opacity: 1; transform: scale(1.025); filter: drop-shadow(0 0 28px rgba(229, 185, 76, 0.3)); }
+  72%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 19px rgba(229, 185, 76, 0.2)); }
+}
+@keyframes logo-light-sweep { to { transform: translateX(125%); } }
+@keyframes splash-tagline-reveal { to { opacity: 1; transform: translateY(0); } }
+@keyframes splash-ambience { 20% { opacity: 0.9; } 100% { opacity: 0.72; } }
+@keyframes dust-drift { to { transform: translate(8px, -12px); opacity: 0.52; } }
+@keyframes splash-out { 0%, 78% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (max-width: 768px) {
+  .nav-logo-mark { height: 46px; max-width: 100px; }
+  .nav-logo { gap: 0.45rem; }
+  .nav-logo-main { font-size: 1.2rem; }
+  .nav-logo-sub { font-size: 0.5rem; letter-spacing: 0.2em; }
+}
 @media (max-width: 540px) {
   .carousel-slide { height: 300px; }
   .carousel-arrow { width: 38px; height: 38px; font-size: 1.65rem; }
+  .splash-logo-wrap { width: min(82vw, 360px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .carousel-track, .home-splash, .home-splash-wordmark { animation-duration: 0.01ms; transition-duration: 0.01ms; }
+  .carousel-track, .home-splash, .home-splash::before, .splash-logo-wrap, .splash-logo-wrap::after, .splash-tagline, .splash-dust { animation-duration: 0.01ms; transition-duration: 0.01ms; }
 }
 
 /* ─── BHAGWA THEME REFINEMENTS ─── */
