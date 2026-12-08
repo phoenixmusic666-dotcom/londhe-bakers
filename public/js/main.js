@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.target === splash && event.animationName === 'splash-out') closeSplash();
       });
       skipIntro?.addEventListener('click', closeSplash, { once: true });
-      window.setTimeout(closeSplash, 3300);
+      window.setTimeout(closeSplash, 3700);
     }
   }
 
