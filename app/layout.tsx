@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Lato, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' })
+const lato = Lato({ subsets: ['latin'], weight: ['300', '400', '700'], variable: '--font-lato' })
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+})
 
 export const metadata: Metadata = {
   title: 'Londhe Bakers | Pure Ghee Bakery in Supa, Parner',
@@ -22,7 +27,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className={`${jakarta.variable} ${fraunces.variable} font-sans antialiased`}>
+      <body className={`${lato.variable} ${playfair.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

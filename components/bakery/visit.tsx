@@ -12,7 +12,7 @@ export function Visit() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bhagwa">Visit the Bakery</p>
         <h2
           id="visit-heading"
-          className="font-display text-5xl font-medium leading-none tracking-tight text-balance md:text-6xl"
+          className="font-serif text-5xl font-medium leading-none tracking-tight text-balance md:text-6xl"
         >
           Find us in <em className="font-normal text-gold">Supa</em>
         </h2>

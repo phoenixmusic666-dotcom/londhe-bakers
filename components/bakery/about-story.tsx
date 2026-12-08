@@ -15,7 +15,7 @@ export function AboutStory() {
         </div>
         <div className="flex flex-col gap-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bhagwa">Our Story</p>
-          <h2 id="story-heading" className="font-display text-5xl font-medium leading-tight tracking-tight text-balance md:text-6xl">
+          <h2 id="story-heading" className="font-serif text-5xl font-medium leading-tight tracking-tight text-balance md:text-6xl">
             The taste of home, <em className="font-normal text-gold">baked in Parner</em>
           </h2>
           <p className="leading-relaxed text-muted-foreground">

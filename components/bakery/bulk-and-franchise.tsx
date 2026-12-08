@@ -8,7 +8,7 @@ export function BulkAndFranchise() {
       <div className="mx-auto flex max-w-6xl flex-col gap-7 px-5 py-16 md:py-20">
         <div className="flex flex-col gap-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bhagwa">For shops, events and festivals</p>
-          <h2 id="bulk-heading" className="max-w-3xl font-display text-4xl font-medium leading-tight text-balance md:text-5xl">
+          <h2 id="bulk-heading" className="max-w-3xl font-serif text-4xl font-medium leading-tight text-balance md:text-5xl">
             Planning a gathering or looking to partner with us?
           </h2>
           <p className="max-w-2xl leading-relaxed text-muted-foreground">
@@ -16,7 +16,7 @@ export function BulkAndFranchise() {
           </p>
         </div>
         <div className="grid gap-4 border-y border-border/70 py-6 md:grid-cols-[1fr_2fr] md:items-center">
-          <h3 className="font-display text-2xl font-medium text-gold">Franchise program</h3>
+          <h3 className="font-serif text-2xl font-medium text-gold">Franchise program</h3>
           <ol className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-6">
             {partnershipSteps.map((step) => <li key={step}>{step}</li>)}
           </ol>
