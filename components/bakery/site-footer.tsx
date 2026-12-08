@@ -10,15 +10,17 @@ export function SiteFooter() {
             alt="Londhe Baker’s logo"
             width="519"
             height="239"
-            className="h-8 w-auto object-contain"
+            loading="lazy"
+            decoding="async"
+            className="logo-mark h-9 w-auto object-contain sm:h-10"
           />
         </a>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          <a href="#story" className="transition-colors hover:text-bhagwa-hover">Our story</a>
-          <a href="#products" className="transition-colors hover:text-bhagwa-hover">Products</a>
-          <a href="#bulk" className="transition-colors hover:text-bhagwa-hover">Bulk & franchise</a>
-          <a href="#visit" className="transition-colors hover:text-bhagwa-hover">Contact</a>
-          <a href={bakery.phoneHref} className="transition-colors hover:text-bhagwa-hover">{bakery.phoneDisplay}</a>
+          <a href="#story" className="transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">Our story</a>
+          <a href="#products" className="transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">Products</a>
+          <a href="#bulk" className="transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">Bulk & franchise</a>
+          <a href="#visit" className="transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">Contact</a>
+          <a href={bakery.phoneHref} className="transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">{bakery.phoneDisplay}</a>
         </nav>
       </div>
       <p className="pb-6 text-center text-xs text-muted-foreground">Pure Ghee • Pure Veg • Parner</p>

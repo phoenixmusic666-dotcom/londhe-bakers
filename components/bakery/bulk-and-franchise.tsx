@@ -34,7 +34,7 @@ export function BulkAndFranchise() {
             href={`${bakery.whatsappHref}?text=Hello%20Londhe%20Bakers%2C%20I%27m%20interested%20in%20franchise%20updates.`}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-bhagwa-hover hover:text-bhagwa-hover"
+            className="rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-bhagwa-hover hover:text-foreground"
           >
             Franchise updates
           </a>

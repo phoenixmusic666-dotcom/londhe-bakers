@@ -3,7 +3,7 @@ import { bakery } from '@/lib/bakery'
 import { ContactMessageForm } from './contact-message-form'
 
 const linkClass =
-  'underline decoration-foreground/20 underline-offset-[6px] transition-colors hover:text-bhagwa-hover hover:decoration-bhagwa-hover'
+  'underline decoration-foreground/20 underline-offset-[6px] transition-colors hover:text-foreground hover:decoration-bhagwa-hover'
 
 export function Visit() {
   return (

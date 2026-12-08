@@ -39,7 +39,7 @@ export function Hero() {
           <div className="animate-rise flex flex-wrap gap-3" style={{ animationDelay: '260ms' }}>
             <a
               href="#products"
-              className="flex w-fit items-center gap-3 rounded-full bg-bhagwa px-7 py-3.5 text-sm font-semibold tracking-wide text-foreground transition-colors hover:bg-bhagwa-hover hover:text-background"
+              className="flex w-fit items-center gap-3 rounded-full bg-bhagwa px-7 py-3.5 text-sm font-semibold tracking-wide text-foreground transition-colors hover:bg-bhagwa-hover"
             >
               Explore the range
               <ArrowDown className="size-4" aria-hidden="true" />
