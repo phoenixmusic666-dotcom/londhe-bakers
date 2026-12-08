@@ -193,38 +193,15 @@ p { font-size: 1rem; color: var(--text-lt); }
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .nav-logo-mark {
   width: auto;
-  height: 58px;
-  max-width: 126px;
+  height: 62px;
+  max-width: 140px;
   object-fit: contain;
-}
-
-.nav-logo-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.nav-logo-main {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 0.05em;
-}
-
-.nav-logo-sub {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
 }
 
 .nav-links {
@@ -1236,7 +1213,7 @@ button.hamburger { background: none; border: none; padding: 0; }
 .splash-logo-wrap {
   position: relative;
   width: min(70vw, 440px);
-  aspect-ratio: 13 / 6;
+  aspect-ratio: 2 / 1;
   opacity: 0;
   filter: drop-shadow(0 0 0 rgba(229, 185, 76, 0));
   animation: splash-logo-reveal 2.65s cubic-bezier(0.2, 0.75, 0.25, 1) 0.18s forwards;
@@ -1252,8 +1229,8 @@ button.hamburger { background: none; border: none; padding: 0; }
   inset: 0;
   background: linear-gradient(105deg, transparent 40%, rgba(255, 248, 240, 0.82) 50%, transparent 60%);
   mix-blend-mode: screen;
-  mask: url('../images/londhe-bakers-logo.png') center / contain no-repeat;
-  -webkit-mask: url('../images/londhe-bakers-logo.png') center / contain no-repeat;
+  mask: url('../images/londhe-bakers-wordmark.png') center / contain no-repeat;
+  -webkit-mask: url('../images/londhe-bakers-wordmark.png') center / contain no-repeat;
   transform: translateX(-125%);
   animation: logo-light-sweep 0.8s ease-in-out 1.05s forwards;
 }
@@ -1306,9 +1283,6 @@ button.hamburger { background: none; border: none; padding: 0; }
 @keyframes splash-out { 0%, 78% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 @media (max-width: 768px) {
   .nav-logo-mark { height: 46px; max-width: 100px; }
-  .nav-logo { gap: 0.45rem; }
-  .nav-logo-main { font-size: 1.2rem; }
-  .nav-logo-sub { font-size: 0.5rem; letter-spacing: 0.2em; }
 }
 @media (max-width: 540px) {
   .carousel-slide { height: 300px; }
