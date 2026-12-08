@@ -1,11 +1,12 @@
+import { bakery } from '@/lib/bakery'
 import { VegMark } from './veg-badge'
 
 const links = [
-  { href: '#story', label: 'Our Story' },
+  { href: '#top', label: 'Home' },
+  { href: '#story', label: 'About' },
   { href: '#products', label: 'Products' },
-  { href: '#promise', label: 'Our Promise' },
-  { href: '#bulk', label: 'Bulk & Franchise' },
-  { href: '#visit', label: 'Visit' },
+  { href: '#bulk', label: 'Franchise' },
+  { href: '#visit', label: 'Contact' },
 ]
 
 export function SiteHeader() {
@@ -19,10 +20,12 @@ export function SiteHeader() {
               alt="Londhe Baker’s logo"
               width="519"
               height="239"
-              className="h-10 w-auto object-contain sm:h-12"
+              fetchPriority="high"
+              decoding="async"
+              className="logo-mark logo-intro h-10 w-auto object-contain sm:h-12"
             />
           </a>
-          <span className="flex shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-gold">
+          <span className="flex shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-foreground">
             <VegMark />
             Pure Veg
           </span>
@@ -31,13 +34,21 @@ export function SiteHeader() {
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 py-1 md:flex-nowrap md:gap-4">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted-foreground transition-colors hover:text-bhagwa-hover">
+                <a href={link.href} className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted-foreground transition-colors hover:text-foreground hover:underline hover:decoration-bhagwa-hover hover:underline-offset-4">
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <a
+          href={bakery.whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="w-fit shrink-0 rounded-full bg-bhagwa px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-bhagwa-hover"
+        >
+          Order on WhatsApp
+        </a>
       </div>
     </header>
   )

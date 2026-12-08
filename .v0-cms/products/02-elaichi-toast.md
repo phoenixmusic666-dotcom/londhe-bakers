@@ -7,4 +7,4 @@ image: /products/elaichi-toast.jpg
 imageAlt: Londhe Bakers pack of long golden elaichi toast slices
 sortOrder: 2
 ---
-A crisp, aromatic toast with the warmth of cardamom.
+Crisp, golden toast lifted by the warm aroma of cardamom.

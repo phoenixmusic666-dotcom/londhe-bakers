@@ -1,24 +1,24 @@
+import { Cookie, Leaf, MapPin, Wheat } from 'lucide-react'
+
 const promises = [
-  { title: 'Pure Ghee', body: 'Baked in pure ghee for the rich aroma and crunch Supa knows us for.' },
-  { title: 'Pure Veg', body: 'No egg, ever. Every product is made in a vegetarian-only kitchen.' },
-  { title: 'Baked Fresh Daily', body: 'Small batches every morning, packed fresh so it reaches you crisp.' },
+  { title: 'Pure Ghee', body: 'A rich, familiar aroma in every bake.', icon: Wheat },
+  { title: 'Pure Veg', body: 'Vegetarian bakes for the whole family.', icon: Leaf },
+  { title: 'Fresh Daily', body: 'Small batches, baked fresh for chai time.', icon: Cookie },
+  { title: 'Made in Supa', body: 'A local bakery serving Parner and nearby.', icon: MapPin },
 ]
 
 export function OurPromise() {
   return (
-    <section id="promise" aria-labelledby="promise-heading" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bhagwa">Our Promise</p>
-      <h2
-        id="promise-heading"
-        className="mt-4 max-w-2xl font-display text-5xl font-medium leading-none tracking-tight text-balance md:text-6xl"
-      >
-        What goes into <em className="font-normal text-gold">every pack</em>
-      </h2>
-      <ul className="mt-14 grid gap-10 md:grid-cols-3">
-        {promises.map((item) => (
-          <li key={item.title} className="flex flex-col gap-3 border-t pt-6">
-            <h3 className="font-display text-3xl font-medium">{item.title}</h3>
-            <p className="leading-relaxed text-muted-foreground">{item.body}</p>
+    <section id="promise" aria-labelledby="promise-heading" className="bg-foreground text-background">
+      <h2 id="promise-heading" className="sr-only">The Londhe Bakers promise</h2>
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 sm:grid-cols-4 md:py-10">
+        {promises.map(({ title, body, icon: Icon }) => (
+          <li key={title} className="flex items-start gap-3">
+            <Icon className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
+            <div className="flex flex-col gap-1">
+              <h3 className="font-serif text-lg font-semibold">{title}</h3>
+              <p className="text-sm leading-relaxed text-background/70">{body}</p>
+            </div>
           </li>
         ))}
       </ul>

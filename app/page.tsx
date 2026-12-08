@@ -14,9 +14,9 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <Hero />
+        <OurPromise />
         <AboutStory />
         <ProductGrid />
-        <OurPromise />
         <CustomerReviews />
         <BulkAndFranchise />
         <Visit />

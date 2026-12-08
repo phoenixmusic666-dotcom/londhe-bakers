@@ -5,8 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-display: var(--font-fraunces), 'Fraunces', Georgia, serif;
+  --font-sans: var(--font-lato), 'Lato', system-ui, sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-mono: var(--font-lato), 'Lato', system-ui, sans-serif;
+  --font-display: var(--font-playfair), 'Playfair Display', Georgia, serif;
   --color-bhagwa: var(--bhagwa);
   --color-bhagwa-hover: var(--bhagwa-hover);
   --color-gold: var(--gold);
@@ -36,30 +38,30 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* Bhagwa saffron on maroon/espresso with cream and gold text */
+/* Londhe palette: bhagwa, espresso, cream, warm white, and gold */
 :root {
-  color-scheme: dark;
-  --bhagwa: #ea580c;
-  --bhagwa-hover: #ff6d1a;
-  --gold: #e5b94c;
-  --veg: #1f9d55;
-  --background: #1e0d0d;
-  --foreground: #fff8f0;
-  --card: #2a1212;
-  --card-foreground: #fff8f0;
-  --popover: #2a1212;
-  --popover-foreground: #fff8f0;
+  color-scheme: light;
+  --bhagwa: #EA580C;
+  --bhagwa-hover: #FF6D1A;
+  --gold: #c9a84c;
+  --veg: #c9a84c;
+  --background: #fffdf7;
+  --foreground: #1a0a10;
+  --card: #f5edd6;
+  --card-foreground: #1a0a10;
+  --popover: #fffdf7;
+  --popover-foreground: #1a0a10;
   --primary: #ea580c;
-  --primary-foreground: #fff8f0;
-  --secondary: #2a1212;
-  --secondary-foreground: #fff8f0;
-  --muted: #2a1212;
-  --muted-foreground: oklch(0.85 0.03 70 / 75%);
-  --accent: #e5b94c;
-  --accent-foreground: #1e0d0d;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 248 240 / 8%);
-  --input: rgb(234 88 12 / 30%);
+  --primary-foreground: #fffdf7;
+  --secondary: #f5edd6;
+  --secondary-foreground: #1a0a10;
+  --muted: #f5edd6;
+  --muted-foreground: rgb(26 10 16 / 68%);
+  --accent: #c9a84c;
+  --accent-foreground: #1a0a10;
+  --destructive: #ea580c;
+  --border: rgb(26 10 16 / 12%);
+  --input: rgb(26 10 16 / 16%);
   --ring: #ea580c;
   --radius: 0.75rem;
 }
@@ -91,8 +93,29 @@
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+@keyframes logo-intro {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-mark {
+  display: block;
+  filter: contrast(1.04) saturate(1.04);
+}
+
+.logo-intro {
+  animation: logo-intro 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise {
+  .animate-rise,
+  .logo-intro {
     animation: none;
   }
   html {

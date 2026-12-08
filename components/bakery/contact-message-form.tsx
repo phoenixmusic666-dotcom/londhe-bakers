@@ -23,7 +23,7 @@ export function ContactMessageForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-10 flex max-w-2xl flex-col gap-5 border-t border-border/70 pt-8">
-      <h3 className="font-display text-3xl font-medium">Send us a message</h3>
+      <h3 className="font-serif text-3xl font-medium">Send us a message</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-2 text-sm text-muted-foreground">
           Your name

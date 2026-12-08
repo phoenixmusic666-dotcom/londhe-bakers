@@ -11,7 +11,7 @@ export function VegMark({ className = 'size-3.5' }: { className?: string }) {
 
 export function VegBadge() {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-card px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+    <span className="inline-flex items-center gap-2 rounded-full bg-background px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground">
       <VegMark />
       Pure Veg
     </span>
